@@ -1,0 +1,5 @@
+# Versjonslåste avhengigheter (jfr. PROJECT_SPEC.md kap. 3.1)
+PySide6==6.12.1
+smbprotocol==1.17.0
+keyring==25.7.0
+SecretStorage==3.5.0

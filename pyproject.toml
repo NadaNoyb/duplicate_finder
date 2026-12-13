@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "duplicate-file-finder"
+version = "0.1.0"
+description = "Analyseverktøy for å finne dupliserte filer og revisjonsvarianter på lokale disker og NAS"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+dependencies = [
+    "PySide6==6.12.1",
+    "smbprotocol==1.17.0",
+    "keyring==25.7.0",
+    "SecretStorage==3.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*", "core*", "sources*", "database*", "security*", "analysis*", "profiles*", "reports*", "gui*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

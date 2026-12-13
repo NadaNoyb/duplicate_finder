@@ -1,0 +1,1 @@
+"""Domeneobjekter/modeller. Defineres når repositories tas i bruk (fase 1+)."""

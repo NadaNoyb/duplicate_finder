@@ -1,0 +1,1 @@
+"""Migreringstabeller for database skjemaet."""

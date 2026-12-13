@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Programmets dataområde under utvikling
+data/*.db*
+data/logs/
+rapport.*
+
+# IDE
+.vscode/
+.idea/
