@@ -91,6 +91,16 @@ class MainWindow(QMainWindow):
         central = QWidget()
         self.setCentralWidget(central)
         layout = QVBoxLayout(central)
+        tabs = QTabWidget()
+        layout.addWidget(tabs)
+
+        scan_tab = QWidget()
+        scan_layout = QVBoxLayout(scan_tab)
+        tabs.addTab(scan_tab, "Skann")
+
+        results_tab = QWidget()
+        results_layout = QVBoxLayout(results_tab)
+        tabs.addTab(results_tab, "Resultater")
 
         # Rad 1: mappevalg
         row = QHBoxLayout()
@@ -101,7 +111,7 @@ class MainWindow(QMainWindow):
         browse_btn.clicked.connect(self._on_browse)
         row.addWidget(self._folder_edit)
         row.addWidget(browse_btn)
-        layout.addLayout(row)
+        scan_layout.addLayout(row)
 
         folder_filter_row = QHBoxLayout()
         folder_filter_row.addWidget(QLabel("Ignorer mappenavn:"))
@@ -116,7 +126,7 @@ class MainWindow(QMainWindow):
         self._folder_filter_button = QPushButton("Velg undermapper ...")
         self._folder_filter_button.clicked.connect(self._on_folder_filter)
         folder_filter_row.addWidget(self._folder_filter_button)
-        layout.addLayout(folder_filter_row)
+        scan_layout.addLayout(folder_filter_row)
 
         extension_filter_row = QHBoxLayout()
         self._extension_filter_button = QPushButton("Ignorer filtyper ...")
@@ -131,7 +141,7 @@ class MainWindow(QMainWindow):
         extension_filter_row.addWidget(self._extension_filter_button)
         extension_filter_row.addWidget(self._extension_filter_summary)
         extension_filter_row.addStretch()
-        layout.addLayout(extension_filter_row)
+        scan_layout.addLayout(extension_filter_row)
 
         # Rad 2: alternativer og skannekontroller
         row2 = QHBoxLayout()
@@ -155,20 +165,21 @@ class MainWindow(QMainWindow):
         row2.addWidget(self._cancel_btn)
         row2.addWidget(self._hash_btn)
         row2.addWidget(self._smb_btn)
-        layout.addLayout(row2)
+        scan_layout.addLayout(row2)
 
         # Fremdrift
         self._progress = QProgressBar()
         self._progress.setRange(0, 0)  # ubestemt fremdrift i fase 1
         self._progress.setVisible(False)
-        layout.addWidget(self._progress)
+        scan_layout.addWidget(self._progress)
         self._status_label = QLabel("Klar.")
-        layout.addWidget(self._status_label)
+        scan_layout.addWidget(self._status_label)
+        scan_layout.addStretch()
 
         # Dashboard-oppsummering (fase 5, kap. 12.1)
         self._dashboard_label = QLabel("")
         self._dashboard_label.setWordWrap(True)
-        layout.addWidget(self._dashboard_label)
+        results_layout.addWidget(self._dashboard_label)
 
         # Eksport og søk (fase 5)
         row_export = QHBoxLayout()
@@ -180,14 +191,14 @@ class MainWindow(QMainWindow):
             btn = QPushButton(f"Eksporter {fmt.upper()}")
             btn.clicked.connect(lambda _=False, f=fmt: self._on_export(f))
             row_export.addWidget(btn)
-        layout.addLayout(row_export)
+        results_layout.addLayout(row_export)
 
         maintenance_row = QHBoxLayout()
         maintenance_row.addStretch()
         self._clear_cache_btn = QPushButton("Tøm skannecache …")
         self._clear_cache_btn.clicked.connect(self._on_clear_scan_cache)
         maintenance_row.addWidget(self._clear_cache_btn)
-        layout.addLayout(maintenance_row)
+        results_layout.addLayout(maintenance_row)
 
         # Resultattabell
         self._table = QTableWidget()
@@ -197,11 +208,11 @@ class MainWindow(QMainWindow):
         )
         self._table.setSortingEnabled(True)
         self._table.setEditTriggers(QTableWidget.NoEditTriggers)
-        layout.addWidget(self._table)
+        results_layout.addWidget(self._table)
 
         # Kandidatgrupper (fase 2)
         self._candidates_label = QLabel("Kandidater: –")
-        layout.addWidget(self._candidates_label)
+        results_layout.addWidget(self._candidates_label)
         self._candidates_table = QTableWidget()
         self._candidates_table.setColumnCount(4)
         self._candidates_table.setHorizontalHeaderLabels(
@@ -210,16 +221,9 @@ class MainWindow(QMainWindow):
         self._candidates_table.setSortingEnabled(True)
         self._candidates_table.setEditTriggers(QTableWidget.NoEditTriggers)
         self._candidates_table.setVisible(False)
-        layout.addWidget(self._candidates_table)
-
-        # Faner: resultater + profiler/historikk (fase 6)
-        tabs = QTabWidget()
-        results_tab = QWidget()
-        results_layout = QVBoxLayout(results_tab)
-        results_layout.addWidget(self._candidates_label)
         results_layout.addWidget(self._candidates_table)
-        tabs.addTab(results_tab, "Resultater")
 
+        # Øvrige arbeidsområder
         self._profile_panel = ProfilePanel(
             self._db, on_run=self._on_run_profile, parent=self
         )
@@ -235,7 +239,6 @@ class MainWindow(QMainWindow):
         self._cleanup_panel.files_deleted.connect(self._on_cleanup_files_deleted)
         tabs.addTab(self._cleanup_panel, "Opprydding")
         self._cleanup_panel.refresh()
-        layout.addWidget(tabs)
 
     # -- hendelser ----------------------------------------------------------
 
